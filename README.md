@@ -23,6 +23,11 @@ implementation tests, and infrastructure remain separately approved steps.
 
 ## Start here
 
+For independent practice after the worked examples, use the
+[six specification extensions](extensions/README.md). They progress from explicit
+Python-sized requirements to qualitative distributed-system requests, with less
+stakeholder support and an emphasis on arguing for an implementation proposal.
+
 Read the [setup guide](docs/SETUP.md), then work through the labs in order.
 Use the [evidence template](templates/EVIDENCE.md) to record actual results in
 `evidence/lab-01.md` through `evidence/lab-06.md`. Create `evidence/` when first
