@@ -4,10 +4,16 @@
 
 ## Current state
 
-The study structure is documentation only. No verifier versions, runtime
-versions, Python dependencies, container images, or notification service have
-been selected or installed by this scaffolding step. There is no executable
-lab check command yet.
+Lab 5 includes a runnable [CSV policy model](../labs/05-pipeline-correspondence/tla/README.md)
+and [actual TLC evidence](../evidence/lab-05.md). The local JAR at
+`.tools/tla2tools.jar` was used with Java; its hash and reported build are recorded
+with each run. No new dependencies were installed for this model step.
+
+The [Dafny proof](../labs/05-pipeline-correspondence/dafny/README.md) now has a
+reproducible verification harness and [recorded evidence](../evidence/lab-05-dafny.md).
+Python implementation and automated implementation tests come next.
+The CSV tokenizer and end-to-end infrastructure remain unverified.
+Pinned runtime and service choices for the pipeline are still pending.
 
 ## Tools by stage
 
@@ -41,8 +47,9 @@ records can use names such as `evidence/lab-02-rerun.md`.
 ## Before the pipeline stage
 
 Resolve the open design choices in the [study plan](../README.md), including
-encoding and line parsing, versioned reads, notification transport and
-acknowledgments, Kafka envelopes, database equality, and recovery assumptions.
+the [CSV contract](../labs/05-pipeline-correspondence/INPUT_CONTRACT.md), tokenizer
+validation, versioned reads, notification transport and acknowledgments, Kafka
+envelopes, JSONB equality, and recovery assumptions.
 Choose a protocol with declared guarantees before writing implementation code.
 A local setup does not establish production security, scale, or high availability.
 

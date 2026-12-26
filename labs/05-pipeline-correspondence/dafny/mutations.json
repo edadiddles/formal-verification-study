@@ -1,0 +1,8 @@
+{
+  "original": "if |rows[i]| == |header| && HasNonNull(rows[i]) {",
+  "variants": {
+    "drop-valid": "if false {",
+    "keep-null": "if |rows[i]| == |header| {",
+    "pad-short": "if |rows[i]| <= |header| && HasNonNull(rows[i]) {"
+  }
+}

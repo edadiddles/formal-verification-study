@@ -1,0 +1,54 @@
+TLC2 Version 2026.12.15.015602 (rev: 5e4bb0c)
+Running breadth-first search Model-Checking with fp 109 and seed 7716503084111696648 with 1 worker on 16 cores with 455MB heap and 64MB offheap memory [pid: 99] (Linux 6.18.33.2-microsoft-standard-WSL2 amd64, Ubuntu 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/eruzek/git/formal-verification-study/labs/05-pipeline-correspondence/tla/CSVRows.tla
+Parsing file /tmp/tlc-4388677644724051029/Naturals.tla (jar:file:/home/eruzek/git/formal-verification-study/.tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-4388677644724051029/Sequences.tla (jar:file:/home/eruzek/git/formal-verification-study/.tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-4388677644724051029/FiniteSets.tla (jar:file:/home/eruzek/git/formal-verification-study/.tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module CSVRows
+Linting of module CSVRows
+Starting... (2026-12-20 10:34:20)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-20 10:34:20.
+Progress(4) at 2026-12-20 10:34:20: 5 states generated, 4 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 4 total distinct states at (2026-12-20 10:34:20)
+Error: Temporal property Finished was violated.
+
+Error: The following behavior constitutes a counter-example:
+
+State 1: <Initial predicate>
+/\ source = [ file |-> [bucket |-> "study", key |-> "A.csv", version |-> "v1"],
+  header |-> <<"a">>,
+  rows |-> <<<<"x">>>> ]
+/\ phase = "Header"
+/\ output = <<>>
+/\ cursor = 1
+/\ origins = <<>>
+
+State 2: <ValidateHeader line 103, col 3 to line 105, col 50 of module CSVRows>
+/\ source = [ file |-> [bucket |-> "study", key |-> "A.csv", version |-> "v1"],
+  header |-> <<"a">>,
+  rows |-> <<<<"x">>>> ]
+/\ phase = "Rows"
+/\ output = <<>>
+/\ cursor = 1
+/\ origins = <<>>
+
+State 3: <ProcessRow line 108, col 3 to line 117, col 32 of module CSVRows>
+/\ source = [ file |-> [bucket |-> "study", key |-> "A.csv", version |-> "v1"],
+  header |-> <<"a">>,
+  rows |-> <<<<"x">>>> ]
+/\ phase = "Rows"
+/\ output = << [ file |-> [bucket |-> "study", key |-> "A.csv", version |-> "v1"],
+     payload |-> [a |-> "x"] ] >>
+/\ cursor = 2
+/\ origins = <<1>>
+
+State 4: Stuttering
+Finished checking temporal properties in 00s at 2026-12-20 10:34:20
+5 states generated, 4 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 4.
+Finished in 00s at (2026-12-20 10:34:20)

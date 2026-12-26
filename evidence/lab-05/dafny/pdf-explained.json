@@ -1,0 +1,97 @@
+{
+  "date_utc": "2026-12-26T02:00:18.107886+00:00",
+  "runs": [
+    {
+      "name": "study-verification",
+      "cwd": "/home/eruzek/git/formal-verification-study",
+      "command": [
+        "/usr/bin/python3",
+        "/home/eruzek/git/formal-verification-study/labs/05-pipeline-correspondence/dafny/check.py"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "explained-typeset",
+      "cwd": "/home/eruzek/git/formal-verification-study/.artifacts/lab-05/dafny",
+      "command": [
+        "pdflatex",
+        "-no-shell-escape",
+        "-halt-on-error",
+        "-interaction=nonstopmode",
+        "CSVRows-explained.tex"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "explained-code-text",
+      "cwd": "/home/eruzek/git/formal-verification-study/.artifacts/lab-05/dafny",
+      "command": [
+        "mutool",
+        "draw",
+        "-q",
+        "-F",
+        "txt",
+        "-o",
+        "CSVRows-explained.code.txt",
+        "CSVRows-explained.pdf",
+        "1-2"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "explained-full-text",
+      "cwd": "/home/eruzek/git/formal-verification-study/.artifacts/lab-05/dafny",
+      "command": [
+        "mutool",
+        "draw",
+        "-q",
+        "-F",
+        "txt",
+        "-o",
+        "CSVRows-explained.txt",
+        "CSVRows-explained.pdf"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "explained-layout",
+      "cwd": "/home/eruzek/git/formal-verification-study/.artifacts/lab-05/dafny",
+      "command": [
+        "mutool",
+        "draw",
+        "-q",
+        "-F",
+        "stext",
+        "-o",
+        "CSVRows-explained.layout.xml",
+        "CSVRows-explained.pdf"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "explained-pages",
+      "cwd": "/home/eruzek/git/formal-verification-study/.artifacts/lab-05/dafny",
+      "command": [
+        "mutool",
+        "draw",
+        "-q",
+        "-r",
+        "100",
+        "-o",
+        "CSVRows-explained-page-%d.png",
+        "CSVRows-explained.pdf"
+      ],
+      "exit": 0
+    }
+  ],
+  "page_count": 6,
+  "source_sha256": "7245e6b87b63a439efcae0054446e49a54661a0452fca7eb4866caea1f762afb",
+  "export_sha256": "4122623541a3af35005b684046e155ee5e0a5700ab2b2344a023783f180880c9",
+  "pdf_sha256": "2a92ec8e221d3cec840b040b1cb2398518843975a8da070955d0afc43f68e285",
+  "renderer_sha256": "fb2fe74bbb91e113f1fc348f0f450fd4667c6192a270c39ac2348b7132c1a171",
+  "notes_sha256": "4f87a27e536cd886f1372bf5cad10d120a9cd4527f87b6bab3c416848903c98e",
+  "study_runs_sha256": "4e5efe3650d190a58d405117563e33131cfdb0c8286b5da27edcb4148cc66ef2",
+  "code_matches_export_ignoring_whitespace": true,
+  "original_verifier_output_present": true,
+  "half_inch_text_margins_checked_with_one_point_tolerance": true
+}

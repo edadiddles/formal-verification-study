@@ -1,0 +1,22 @@
+{
+  "configuration": "completion",
+  "expected_exit": 0,
+  "actual_exit": 0,
+  "command": [
+    "java",
+    "-Xmx512m",
+    "-XX:+UseParallelGC",
+    "-jar",
+    "/home/eruzek/git/formal-verification-study/.tools/tla2tools.jar",
+    "-workers",
+    "1",
+    "-metadir",
+    "/home/eruzek/git/formal-verification-study/.artifacts/lab-05/tlc/completion",
+    "-config",
+    "/home/eruzek/git/formal-verification-study/labs/05-pipeline-correspondence/tla/completion.cfg",
+    "/home/eruzek/git/formal-verification-study/labs/05-pipeline-correspondence/tla/CSVRows.tla"
+  ],
+  "source_sha256": "691471925c458a9af49ea868ab6ff4c8520e706f8036395f1ca59412e3dffde1",
+  "config_sha256": "98cc7d00d203e5178a22c0c2492aba376d3788ac80e4863d4741f5242f06f8ed",
+  "jar_sha256": "23fd7a13617b05a86f2ed3de0d86776968fa1f4096bbff2f5db98190728d091d"
+}

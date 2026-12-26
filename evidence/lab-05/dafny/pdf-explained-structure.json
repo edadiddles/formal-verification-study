@@ -1,0 +1,19 @@
+{
+  "before": {
+    "files": 1,
+    "functions": 0,
+    "loop_statements": 3,
+    "if_statements": 7,
+    "try_statements": 0,
+    "renderer_sha256": "967b8e05a8044cddce09b4cc8a30b96980a04cbbf6be4bd06b0933f1a57baa18"
+  },
+  "after": {
+    "files": 1,
+    "functions": 2,
+    "loop_statements": 6,
+    "if_statements": 14,
+    "try_statements": 0,
+    "renderer_sha256": "fb2fe74bbb91e113f1fc348f0f450fd4667c6192a270c39ac2348b7132c1a171"
+  },
+  "meaning": "Whole-file syntax counts, not a cognitive-complexity score; comprehensions and generator expressions are not statement-level loops. The two functions are included in these whole-file counts."
+}

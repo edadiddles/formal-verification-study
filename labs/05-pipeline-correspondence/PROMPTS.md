@@ -5,6 +5,17 @@
 Use these prompts as starting points. Supply the reviewed requirements and
 actual evidence yourself. Keep a record of important exchanges in the worksheet.
 
+## Current formal-model slice
+
+> Review INPUT_CONTRACT.md and tla/CSVRows.tla before proposing changes. The
+> tokenizer is a trusted boundary; extraction preserves repeated accepted rows;
+> bronze deduplication is a later step. Check header rejection, null versus empty
+> string, wrong-width rejection with continuation, exact mapping, and provenance.
+> Inspect each configuration's input domain, mutation setting, and fairness
+> assumptions. Keep the reference properties fixed when diagnosing a mutation.
+> Report finite TLC results separately from the later Dafny proof and Python
+> implementation. Do not infer an end-to-end pipeline guarantee from this slice.
+
 ## Specify and plan
 
 > We are studying: Connect the formal model to a local S3 → Kafka → Python → PostgreSQL pipeline. Treat the supplied accepted requirements as fixed.

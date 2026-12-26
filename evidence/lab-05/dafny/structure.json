@@ -1,0 +1,23 @@
+{
+  "before": {
+    "files": 0,
+    "methods": 0,
+    "functions_and_predicates": 0,
+    "loops": 0,
+    "if_statements": 0
+  },
+  "after_dafny": {
+    "files": 2,
+    "methods": 6,
+    "lemmas": 1,
+    "functions_and_predicates": 6,
+    "loops": 2,
+    "if_statements": 2
+  },
+  "after_harness": {
+    "functions": 0,
+    "loop_statements": 2,
+    "if_statements": 3,
+    "try_statements": 1
+  }
+}

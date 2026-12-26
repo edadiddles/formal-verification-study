@@ -1,0 +1,23 @@
+{
+  "configuration": "targets",
+  "expected_exit": 0,
+  "actual_exit": 0,
+  "command": [
+    "java",
+    "-Xmx512m",
+    "-XX:+UseParallelGC",
+    "-jar",
+    "/home/eruzek/git/formal-verification-study/.tools/tla2tools.jar",
+    "-workers",
+    "1",
+    "-noGenerateSpecTE",
+    "-metadir",
+    "/home/eruzek/git/formal-verification-study/.artifacts/lab-05/tlc/targets",
+    "-config",
+    "/home/eruzek/git/formal-verification-study/labs/05-pipeline-correspondence/tla/targets.cfg",
+    "/home/eruzek/git/formal-verification-study/labs/05-pipeline-correspondence/tla/CSVRows.tla"
+  ],
+  "source_sha256": "691471925c458a9af49ea868ab6ff4c8520e706f8036395f1ca59412e3dffde1",
+  "config_sha256": "12bbc9bacd78068b1a6d261216abad5a5bd1332d7c2d359cd225008a6f247445",
+  "jar_sha256": "23fd7a13617b05a86f2ed3de0d86776968fa1f4096bbff2f5db98190728d091d"
+}

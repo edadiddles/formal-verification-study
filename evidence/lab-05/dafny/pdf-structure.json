@@ -1,0 +1,17 @@
+{
+  "before": {
+    "files": 0,
+    "functions": 0,
+    "loop_statements": 0,
+    "if_statements": 0,
+    "try_statements": 0
+  },
+  "after": {
+    "files": 1,
+    "functions": 0,
+    "loop_statements": 3,
+    "if_statements": 7,
+    "try_statements": 0
+  },
+  "meaning": "Direct syntax counts, not a cognitive-complexity score; comprehension and generator expressions are not statement-level loops."
+}

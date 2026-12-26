@@ -1,0 +1,23 @@
+{
+  "configuration": "pad-short",
+  "expected_exit": 12,
+  "actual_exit": 12,
+  "command": [
+    "java",
+    "-Xmx512m",
+    "-XX:+UseParallelGC",
+    "-jar",
+    "/home/eruzek/git/formal-verification-study/.tools/tla2tools.jar",
+    "-workers",
+    "1",
+    "-noGenerateSpecTE",
+    "-metadir",
+    "/home/eruzek/git/formal-verification-study/.artifacts/lab-05/tlc/pad-short",
+    "-config",
+    "/home/eruzek/git/formal-verification-study/labs/05-pipeline-correspondence/tla/pad-short.cfg",
+    "/home/eruzek/git/formal-verification-study/labs/05-pipeline-correspondence/tla/CSVRows.tla"
+  ],
+  "source_sha256": "691471925c458a9af49ea868ab6ff4c8520e706f8036395f1ca59412e3dffde1",
+  "config_sha256": "a4f931f815d53121ac48a1d0c5d2f1533a72ddb50e3317a6aeafa7fe01beb290",
+  "jar_sha256": "23fd7a13617b05a86f2ed3de0d86776968fa1f4096bbff2f5db98190728d091d"
+}

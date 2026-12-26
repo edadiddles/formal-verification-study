@@ -5,9 +5,24 @@
 **Estimated hands-on time:** 5–8 hours. Reading, setup, and review are
 included in the study's separate shared allowance.
 
-**Status:** Study guide and prompts prepared. Executable starters, seeded
-variants, run commands, hints, and worked solutions await implementation and
-validation. These exercises describe intended work, not completed verification.
+**Status:** The parsed CSV policy model, TLC configurations, and verified Dafny
+algorithm have recorded evidence. These complete the first two formal slices,
+not all of Lab 5. Python implementation/tests, tokenizer validation, and the
+distributed pipeline remain future steps.
+
+## Current slice: model first
+
+Read the [input contract](INPUT_CONTRACT.md), then the
+[model guide and run commands](tla/README.md). Inspect the
+[actual evidence](../../evidence/lab-05.md), including negative counterexamples.
+Continue with the [Dafny proof guide](dafny/README.md) and its
+[verification evidence](../../evidence/lab-05-dafny.md).
+The agreed sequence is **TLA+/TLC → Dafny → Python and automated tests**.
+
+The current model starts with parsed headers and string/null cells. It checks
+filtering, mapping, unchanged file identity, and duplicate preservation during
+extraction. It does not yet establish byte parsing, JSONB storage, bronze
+uniqueness, or any end-to-end delivery/recovery property.
 
 ## Goal
 
@@ -30,11 +45,11 @@ Read the [setup guide](../../docs/SETUP.md). Bring the previous lab’s reviewed
 ## Exercises
 
 1. Resolve the open design decisions in the root study plan before implementing dependent behavior.
-2. Plan the pipeline in small slices, starting with a happy path and visible operational failures.
+2. Review the parsed CSV TLA+ model and its finite checks, then the Dafny proof, then plan implementation with automated tests. Preserve the accepted contract across these stages.
 3. Extend the model to notification receipt, versioned reads, partial Kafka publication, and notification acknowledgment.
 4. Run TLC on the extended model: check safety and progress separately, recording properties, parameters, restrictions, and recovery/fairness assumptions. Classify each result; Lab 4's narrower checks do not establish these extended claims.
 5. Map each modeled action to concrete publisher, consumer, or SQL operations; name trusted component guarantees.
-6. Exercise same-file duplicate lines, cross-file identical text, replacement versions, partial publication, and replay.
+6. Exercise same-file equivalent parsed rows, equivalent payloads in different files, replacement versions, partial publication, and replay.
 7. Perform an end-to-end run and document which implementation behaviors the model abstracts away.
 
 ## Completion criteria
@@ -51,6 +66,7 @@ Review the criteria with a human before marking this lab complete.
 
 ## Hints and solutions
 
-Hints and worked solutions will be added separately when the executable lab is
-implemented and checked. Their absence is intentional at this scaffolding stage.
-Do not treat an LLM-generated answer as the validated reference solution.
+The current TLA+ model and deliberate mutations are reference study material;
+read their scope before interpreting successful checks. Hints and worked
+solutions for later stages will be added when those stages are implemented and
+validated. Do not treat an unexecuted LLM-generated answer as a checked result.

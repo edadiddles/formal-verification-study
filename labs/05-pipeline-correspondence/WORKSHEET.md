@@ -2,7 +2,15 @@
 
 [Lab guide](README.md) · [Prompts](PROMPTS.md) · [Evidence template](../../templates/EVIDENCE.md)
 
-**Status:** Not started. **Date:** To fill in.
+**Status:** TLC and Dafny evidence prepared; Dafny learner review and subsequent
+implementation stages remain open. Full lab completion is not claimed.
+
+[Current contract](INPUT_CONTRACT.md) · [Model](tla/CSVRows.tla) ·
+[TLC results](../../evidence/lab-05.md) · [Dafny proof](dafny/CSVRows.dfy) ·
+[Dafny results](../../evidence/lab-05-dafny.md)
+
+The factual run results are in the evidence record. The reflection sections below
+remain for the learner to complete; full Lab 5 completion is not claimed.
 
 ## My interpretation
 

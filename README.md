@@ -14,9 +14,12 @@ and identify what the evidence actually establishes. Familiarity with programmin
 is assumed; prior experience with formal methods is not.
 
 This repository contains the agreed study plan, six lab guides with LLM prompts
-and worksheets, a setup guide, and an evidence template. Executable starters,
-seeded defects, hints, worked solutions, tool installation, and infrastructure
-will be added and validated in separately approved implementation steps.
+and worksheets, a setup guide, and an evidence template. Lab 5 now includes a
+[CSV policy model with TLC configurations](labs/05-pipeline-correspondence/tla/README.md)
+and [recorded TLC results](evidence/lab-05.md), plus a
+[verified Dafny algorithm](labs/05-pipeline-correspondence/dafny/README.md) with
+[proof evidence](evidence/lab-05-dafny.md). Python implementation, automated
+implementation tests, and infrastructure remain separately approved steps.
 
 ## Start here
 
@@ -63,29 +66,37 @@ Run locally in Docker with an S3-compatible service, Kafka, a Python processing
 path, and PostgreSQL as a bronze datastore. Object-created notifications trigger
 publication of source records to Kafka.
 
-Bronze retains source line text and provenance, with these agreed semantics:
+The initial source format is **CSV with a required header**. Each accepted
+logical record becomes a column-name-to-value object; bronze will store that
+payload as JSONB with source provenance. JSON input is deferred.
 
 - A file is identified by **bucket + object key + version**.
-- Compare line text exactly, excluding the line terminator. Whitespace
-  differences count as different lines.
-- Store each distinct line text at most once within a file, even if it occurs
-  at multiple positions.
-- Reprocessing that file adds no rows once its distinct lines are stored.
-- Identical text in different files, including different object versions,
-  produces separate rows.
+- Preserve non-null CSV cell values as strings, including whitespace and leading
+  zeros. Empty unquoted fields become null; quoted empty strings remain strings.
+- Skip blank/all-null data records. Reject wrong-width records individually and
+  continue with subsequent records; do not pad or truncate them.
+- Extraction preserves repeated accepted records. Bronze deduplicates by the
+  file identity and parsed row equivalence, including column names and values.
+- Reprocessing a successfully loaded file adds no bronze rows. Equivalent rows
+  in different file identities remain separate.
+- Persistent rejection reporting and file-level processing tracking, including
+  files producing zero data rows, are deferred.
 
-For example, a file containing `apple`, `banana`, and `apple` produces two rows.
-A second file containing `apple` produces one additional row.
+The [input contract](labs/05-pipeline-correspondence/INPUT_CONTRACT.md) records
+header validation, the parser trust boundary, and remaining implementation
+choices. These decisions supersede exact-source-line deduplication for the
+capstone. Labs 1–4 retain their original introductory examples; their proofs
+and model checks do not automatically establish the revised CSV behavior.
 
 ### Properties to specify and check
 
 | Property | Required meaning |
 | --- | --- |
-| Correct content and provenance | Every stored row corresponds to source line text from the identified file; processing does not invent or alter records. |
-| Uniqueness | A file/line-text pair has at most one bronze row. |
+| Correct content and provenance | Every stored payload corresponds to an accepted parsed record from the identified file; column names and string/null values are preserved. |
+| Uniqueness | A file identity and equivalent parsed payload have at most one bronze row. Extraction itself preserves duplicate occurrences. |
 | Independence between files | Deduplication does not merge records from different file identities. |
 | Replay safety | Replaying already loaded input leaves bronze rows unchanged. |
-| Eventual completeness | Every distinct source line eventually reaches bronze under explicitly stated delivery, retention, recovery, and scheduling assumptions. |
+| Eventual completeness | Every distinct eligible parsed payload reaches bronze under explicitly stated delivery, retention, recovery, and scheduling assumptions. Skipped/rejected records are excluded by the agreed contract. |
 
 Safety properties constrain what may happen. Eventual completeness is a
 progress property: absence of duplicates alone does not establish absence of
@@ -100,12 +111,12 @@ requirements:
   change; enable versioning and read the version named by each notification.
 - Choose the S3-compatible service and notification transport, including its
   durability, redelivery, and acknowledgment behavior.
-- Define encoding, recognized line terminators, blank-line behavior, empty
-  files, final lines without terminators, and invalid-input handling.
+- Validate the tokenizer's UTF-8, null/empty, quoting, and multiline behavior
+  against the agreed CSV contract; settle byte-order-mark and resource policies.
 - Define the Kafka message envelope, partitioning, and record provenance.
-  Line position may aid diagnosis but is not the deduplication identity.
-- Choose database equality and uniqueness enforcement that preserve exact text
-  semantics. A content hash alone introduces a collision assumption.
+  Record position may aid diagnosis but is not the deduplication identity.
+- Choose database equality and uniqueness enforcement matching parsed-row
+  equivalence. A content hash alone introduces a collision assumption.
 - Define transaction and offset-commit behavior, including safe handling of
   partial processing and consumer rebalances if those enter the scope.
 - State the recoverable failure model and retention assumptions. Permanent
@@ -208,18 +219,19 @@ any exploration restrictions.
 
 ### 5. Does the implementation match the model?
 
-Build the local streaming pipeline in small approved steps. Start with a
-runnable happy path and visible operational failures, then connect the agreed
-protections at each boundary. Extend the formal model to include notification
-receipt, versioned object reads, partial Kafka publication, and notification
-acknowledgment.
+Begin with the [parsed CSV policy model](labs/05-pipeline-correspondence/tla/README.md),
+then the [Dafny proof](labs/05-pipeline-correspondence/dafny/README.md), then Python implementation and automated tests. The first
+TLC evidence concerns bounded parsed-record handling, with tokenization trusted.
+Build the local pipeline in subsequent approved slices and extend the formal
+model to notification receipt, versioned reads, partial Kafka publication, and
+notification acknowledgment.
 
 **Completion evidence:** completed safety and progress checks of the extended
 finite model, with actual output, properties, bounds, restrictions, and recovery
 assumptions; a mapping from model actions to concrete publisher, consumer, and
 SQL operations; boundary tests for every agreed bronze property;
 and an end-to-end run. Include partial publication and replay, same-file
-duplicates, identical lines in different files, and replacement object versions.
+equivalent rows, equivalent payloads in different files, and replacement versions.
 Document any behavior that the model abstracts away.
 
 ### 6. Independent ETL challenge

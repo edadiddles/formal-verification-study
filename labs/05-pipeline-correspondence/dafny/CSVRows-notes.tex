@@ -1,0 +1,160 @@
+\section*{Mathematical commentary: specification and mapping}
+
+The preceding pages are Dafny's own parsed-program export. This commentary
+explains its proof obligations; it is authored exposition, not output from the
+solver or an additional machine-checked proof. The results following the
+commentary are generated from actual verification logs.
+
+\subsection*{Values, indices, and the contract}
+
+Let $h$ be the header, $R$ the sequence of parsed data records, and $f$ the file
+identity (bucket, key, version). Write $M=|h|$ and $N=|R|$. Indices are zero-based,
+and $R[..i]$ excludes position $i$. The datatype distinguishes
+\texttt{Null}, \texttt{Text("")}, and \texttt{Text("null")}.
+
+Write $H(h)$ for \texttt{HeaderValid(h)}. It requires $M>0$, nonempty string
+names, and uniqueness. For a valid header, write $h_j=\operatorname{Text}(a_j)$;
+then
+\[
+ a_j\ne ""\quad(0\le j<M),\qquad
+ a_j\ne a_k\quad(0\le j<k<M).
+\]
+Names and cell values are preserved without trimming or conversion.
+The parsed record at position $t$ is eligible exactly when
+\[
+ A(t)\ \equiv\ H(h)\ \land\ |R_t|=M\ \land\
+       (\exists j:\ 0\le j<|R_t|\ \land\ R_{t,j}\ne\operatorname{Null}).
+\]
+Thus wrong-width records and all-null records emit nothing, while an empty
+string is a non-null value. Filtering does not stop later records from being
+considered.
+
+\subsection*{An independent reference sequence}
+
+Let $E(n)$ denote \texttt{ExpectedPositions(h, R, n)} for $0\le n\le N$.
+Using $\mathbin{\|}$ for sequence concatenation,
+\[
+ E(0)=\langle\rangle,\qquad
+ E(n+1)=
+ \begin{cases}
+   E(n)\mathbin{\|}\langle n\rangle,& A(n),\\
+   E(n),&\neg A(n).
+ \end{cases}
+\]
+This is a sequence of source positions in increasing order, not a set of
+distinct payloads. Two equal eligible records at different positions contribute
+two origins. Bronze deduplication is a later operation. The reference spells
+out eligibility independently of the algorithm's \texttt{HasNonNull} helper.
+
+For a valid header and exact-width row $r$, \texttt{CorrectRecord(f,h,r,q)}
+requires
+\[
+ q.\mathrm{file}=f,\qquad
+ \operatorname{dom}(q.\mathrm{payload})=\{a_j\mid 0\le j<M\},\qquad
+ \forall j\in[0,M):\ q.\mathrm{payload}[a_j]=r_j.
+\]
+\texttt{ValidResult} requires header rejection when $\neg H(h)$; otherwise it
+requires origins $E(N)$, one correctly mapped output for each origin, and no
+additional output. The origin sequence is ghost bookkeeping, not a required
+database column.
+
+\subsection*{The column-mapping loop}
+
+\texttt{BuildPayload} requires $H(h)$. It accepts arbitrary row lengths as a
+helper, so define $v_r(k)=r_k$ when $k<|r|$, and $v_r(k)=\operatorname{Null}$
+otherwise. At cursor $j$, with partial map $P$, its loop invariant is
+\[
+ \begin{aligned}
+ 0&\le j\le M,\\
+ \operatorname{dom}(P)&=\{a_k\mid 0\le k<j\},\\
+ \forall k\in[0,j):\quad P[a_k]&=v_r(k).
+ \end{aligned}
+\]
+Initially $j=0$ and $P$ is empty. An iteration adds $a_j\mapsto v_r(j)$.
+Header uniqueness ensures $a_j$ is a fresh key, preserving earlier values.
+Incrementing $j$ restores the invariant for the extended prefix. On exit $j=M$,
+giving the map postconditions. The extraction guard requires exact width, so
+the helper's padding fallback is unreachable for emitted rows in the correct
+algorithm.
+
+\clearpage
+\section*{Mathematical commentary: extraction and termination}
+
+\subsection*{The extraction-loop invariant}
+
+Let $O$ be \texttt{output}, $G$ be \texttt{origins}, and $i$ the next input
+position. With $C(f,h,r,q)$ abbreviating \texttt{CorrectRecord}, the invariant is
+\[
+ \begin{aligned}
+ I(i,O,G)\ \equiv\;&0\le i\le N\ \land\ G=E(i)\ \land\ |O|=|G|\\
+ &{}\land\ \forall k\in[0,|G|):\
+    0\le G_k<i\ \land\ C(f,h,R_{G_k},O_k).
+ \end{aligned}
+\]
+Each conjunct has a distinct role. Origin equality selects exactly the eligible
+occurrences. Length equality rules out extra outputs that an origin-indexed
+mapping check would never examine. The final conjunct checks source bounds,
+unchanged provenance, exact keys, and exact values.
+
+\subsection*{Initialization, preservation, and exit}
+
+\textbf{Header branch.} If $\neg H(h)$, the method returns
+\texttt{RejectedHeader} with empty origins. Otherwise $H(h)$ holds throughout
+the remaining method because the header is immutable. Every call to
+\texttt{BuildPayload} therefore satisfies its precondition. No input
+precondition excludes invalid headers from \texttt{Extract}.
+
+\textbf{Initialization.} At $i=0$, both $O$ and $G$ are empty, and $E(0)$ is
+empty. The mapping condition is vacuously true because there are no outputs;
+the remaining equalities and bounds hold directly.
+
+\textbf{Ineligible row.} If $\neg A(i)$, the algorithm appends nothing and the
+reference has $E(i+1)=E(i)$. After incrementing $i$, lengths and mapping facts
+are unchanged, and every old origin remains less than the new cursor.
+
+\textbf{Eligible row.} If $A(i)$, the mapping helper yields a record $q$ with
+$C(f,h,R_i,q)$. The updates are
+\[
+ O'=O\mathbin{\|}\langle q\rangle,\qquad
+ G'=G\mathbin{\|}\langle i\rangle,\qquad i'=i+1.
+\]
+The reference appends the same origin, so $G'=E(i')$. Both lengths increase by
+one. Earlier mappings remain unchanged; the new mapping is correct and its
+origin satisfies $i<i'$. Invariants are required at loop boundaries, not after
+every individual assignment inside the body.
+
+\textbf{Exit.} The false loop guard gives $i\ge N$, while the invariant gives
+$i\le N$. Thus $i=N$ and $G=E(N)$. Together with equal lengths and correct
+mapping, this establishes \texttt{ValidResult(f,h,R,Accepted(O),G)}.
+The proof structure can be summarized by the Hoare-style obligation
+\[
+ \{\,I(i,O,G)\land i<N\,\}\quad
+ \text{one loop iteration}\quad
+ \{\,I(i',O',G')\,\}.
+\]
+
+\subsection*{Why the loops finish}
+
+The extraction variant is $N-i\in\mathbb{N}$. Each iteration decreases it by
+one, including skipped and rejected rows. The mapper similarly decreases
+$M-j$. The recursive specifications decrease $n$ or the header length.
+Nonnegative integer variants cannot decrease forever. This establishes
+sequential termination under Dafny's execution semantics, with no fixed bound
+on finite input lengths. It does not establish OS scheduling, service
+availability, or distributed progress; those require different models.
+
+\subsection*{How to read the evidence}
+
+A discharged obligation supports correctness relative to the written contract
+and trusted toolchain. A failed obligation alone is not a counterexample: it
+may reflect a missing proof hint or resource limit. The mutation witnesses in
+\texttt{Examples.dfy} separately prove that dropping a required occurrence,
+emitting an all-null row, and padding a short row violate this contract.
+Inspection of the changed guards connects those outcomes to the faulty variants.
+The \texttt{trigger} annotation guides quantifier instantiation without changing
+the mathematical condition.
+
+The proof begins with parsed cells. It does not verify CSV tokenization, a
+Python translation, JSONB equality, bronze uniqueness, or the S3/Kafka/PostgreSQL
+pipeline. The explanations here are not a solver proof trace or a verified
+refinement from the TLA+ model.

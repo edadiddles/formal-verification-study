@@ -1,0 +1,83 @@
+{
+  "date_utc": "2026-12-26T02:00:18.107886+00:00",
+  "dafny": "4.11.0+fcb2042d6d043a2634f0854338c08feeaaaf4ae2",
+  "z3": "Z3 version 4.12.1 - 64 bit",
+  "inputs_sha256": {
+    "labs/05-pipeline-correspondence/dafny/CSVRows.dfy": "7245e6b87b63a439efcae0054446e49a54661a0452fca7eb4866caea1f762afb",
+    "labs/05-pipeline-correspondence/dafny/Examples.dfy": "0423331c3067e199611d4d5b8f95ab62712007fa8cb6401c86b9a9c0a5adc8f2",
+    "labs/05-pipeline-correspondence/dafny/mutations.json": "2b0a6881eea8e9c8e7af7fac0ae8777967eee70ef8c5796c3bcc08e7e6d88172",
+    "labs/05-pipeline-correspondence/dafny/check.py": "604e9327b525de9d8a4abd0e240b7b71bbefd42e4fcf13db359b184d2009049a"
+  },
+  "runs": [
+    {
+      "name": "core",
+      "command": [
+        "/home/eruzek/.dotnet/tools/dafny",
+        "verify",
+        "--solver-path",
+        "/home/eruzek/git/formal-verification-study/.tools/z3-4.12.1-x64-glibc-2.35/bin/z3",
+        "labs/05-pipeline-correspondence/dafny/CSVRows.dfy"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "expected_outcome_observed": true,
+      "source_sha256": "7245e6b87b63a439efcae0054446e49a54661a0452fca7eb4866caea1f762afb"
+    },
+    {
+      "name": "examples",
+      "command": [
+        "/home/eruzek/.dotnet/tools/dafny",
+        "verify",
+        "--solver-path",
+        "/home/eruzek/git/formal-verification-study/.tools/z3-4.12.1-x64-glibc-2.35/bin/z3",
+        "labs/05-pipeline-correspondence/dafny/Examples.dfy"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "expected_outcome_observed": true,
+      "source_sha256": "0423331c3067e199611d4d5b8f95ab62712007fa8cb6401c86b9a9c0a5adc8f2"
+    },
+    {
+      "name": "drop-valid",
+      "command": [
+        "/home/eruzek/.dotnet/tools/dafny",
+        "verify",
+        "--solver-path",
+        "/home/eruzek/git/formal-verification-study/.tools/z3-4.12.1-x64-glibc-2.35/bin/z3",
+        ".artifacts/lab-05/dafny/drop-valid.dfy"
+      ],
+      "expected_exit": 4,
+      "actual_exit": 4,
+      "expected_outcome_observed": true,
+      "source_sha256": "e4b39d5527cc2a31dd1c504ab492a5ff210509bfaa180b2dfce22e8e6eea9f12"
+    },
+    {
+      "name": "keep-null",
+      "command": [
+        "/home/eruzek/.dotnet/tools/dafny",
+        "verify",
+        "--solver-path",
+        "/home/eruzek/git/formal-verification-study/.tools/z3-4.12.1-x64-glibc-2.35/bin/z3",
+        ".artifacts/lab-05/dafny/keep-null.dfy"
+      ],
+      "expected_exit": 4,
+      "actual_exit": 4,
+      "expected_outcome_observed": true,
+      "source_sha256": "1fbd9f7ab33b466bb571639e2d29ed444b1c44dfff5e59c60d167d825784d9c6"
+    },
+    {
+      "name": "pad-short",
+      "command": [
+        "/home/eruzek/.dotnet/tools/dafny",
+        "verify",
+        "--solver-path",
+        "/home/eruzek/git/formal-verification-study/.tools/z3-4.12.1-x64-glibc-2.35/bin/z3",
+        ".artifacts/lab-05/dafny/pad-short.dfy"
+      ],
+      "expected_exit": 4,
+      "actual_exit": 4,
+      "expected_outcome_observed": true,
+      "source_sha256": "9f867c31a84c760ca32e63606f5fa6414da8a3d02e76dc458ed68c8aeb545585"
+    }
+  ]
+}

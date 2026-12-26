@@ -1,0 +1,8 @@
+.artifacts/lab-05/dafny/drop-valid.dfy(104,24): Error: this invariant could not be proved to be maintained by the loop
+ Related message: loop invariant violation
+    |
+104 |       invariant origins == ExpectedPositions(header, rows, i)
+    |                         ^^
+
+
+Dafny program verifier finished with 8 verified, 1 error

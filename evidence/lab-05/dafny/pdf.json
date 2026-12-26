@@ -1,0 +1,97 @@
+{
+  "date_utc": "2026-12-26T02:00:15.605671+00:00",
+  "runs": [
+    {
+      "name": "source-verification",
+      "cwd": "/home/eruzek/git/formal-verification-study",
+      "command": [
+        "/home/eruzek/.dotnet/tools/dafny",
+        "verify",
+        "--solver-path",
+        "/home/eruzek/git/formal-verification-study/.tools/z3-4.12.1-x64-glibc-2.35/bin/z3",
+        "--print",
+        "/home/eruzek/git/formal-verification-study/.artifacts/lab-05/dafny/CSVRows.export.dfy",
+        "--print-mode",
+        "Everything",
+        "labs/05-pipeline-correspondence/dafny/CSVRows.dfy"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "export-verification",
+      "cwd": "/home/eruzek/git/formal-verification-study",
+      "command": [
+        "/home/eruzek/.dotnet/tools/dafny",
+        "verify",
+        "--solver-path",
+        "/home/eruzek/git/formal-verification-study/.tools/z3-4.12.1-x64-glibc-2.35/bin/z3",
+        "/home/eruzek/git/formal-verification-study/.artifacts/lab-05/dafny/CSVRows.export.dfy"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "typeset",
+      "cwd": "/home/eruzek/git/formal-verification-study/.artifacts/lab-05/dafny",
+      "command": [
+        "pdflatex",
+        "-no-shell-escape",
+        "-halt-on-error",
+        "-interaction=nonstopmode",
+        "CSVRows.tex"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "extract-text",
+      "cwd": "/home/eruzek/git/formal-verification-study/.artifacts/lab-05/dafny",
+      "command": [
+        "mutool",
+        "draw",
+        "-q",
+        "-F",
+        "txt",
+        "-o",
+        "CSVRows.txt",
+        "CSVRows.pdf"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "extract-layout",
+      "cwd": "/home/eruzek/git/formal-verification-study/.artifacts/lab-05/dafny",
+      "command": [
+        "mutool",
+        "draw",
+        "-q",
+        "-F",
+        "stext",
+        "-o",
+        "CSVRows.layout.xml",
+        "CSVRows.pdf"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "render-pages",
+      "cwd": "/home/eruzek/git/formal-verification-study/.artifacts/lab-05/dafny",
+      "command": [
+        "mutool",
+        "draw",
+        "-q",
+        "-r",
+        "100",
+        "-o",
+        "CSVRows-page-%d.png",
+        "CSVRows.pdf"
+      ],
+      "exit": 0
+    }
+  ],
+  "source_sha256": "7245e6b87b63a439efcae0054446e49a54661a0452fca7eb4866caea1f762afb",
+  "export_sha256": "4122623541a3af35005b684046e155ee5e0a5700ab2b2344a023783f180880c9",
+  "pdf_sha256": "4944625a1b62b4e573ec541683a3b29f923f88770027d05fdac4baeda3eefea5",
+  "renderer_sha256": "fb2fe74bbb91e113f1fc348f0f450fd4667c6192a270c39ac2348b7132c1a171",
+  "page_count": 2,
+  "pdf_text_matches_export_ignoring_whitespace": true,
+  "half_inch_text_margins_checked_with_one_point_tolerance": true
+}
